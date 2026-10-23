@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_current.php version 2.1.16087 (build 76087) $
+ *  $Id:yocto_current.php version 2.1.16635 (build 76635) $
  *
  *  Implements YCurrent, the high-level API for Current functions
  *

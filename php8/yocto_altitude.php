@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_altitude.php version 2.1.16087 (build 76087) $
+ *  $Id:yocto_altitude.php version 2.1.16635 (build 76635) $
  *
  *  Implements YAltitude, the high-level API for Altitude functions
  *

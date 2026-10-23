@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- * $Id: yocto_gyro.php version 2.1.16087 (build 76087) $
+ * $Id:yocto_gyro.php version 2.1.16635 (build 76635) $
  *
  * Implements YGyro, the high-level API for Gyro functions
  *
