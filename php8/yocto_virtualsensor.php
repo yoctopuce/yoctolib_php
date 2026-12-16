@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id:yocto_virtualsensor.php version 2.1.16635 (build 76635) $
+ *  $Id: yocto_virtualsensor.php version 2.1.17561 (build 77561) $
  *
  *  Implements YVirtualSensor, the high-level API for VirtualSensor functions
  *

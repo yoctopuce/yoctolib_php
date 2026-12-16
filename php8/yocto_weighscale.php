@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id:yocto_weighscale.php version 2.1.16635 (build 76635) $
+ *  $Id: yocto_weighscale.php version 2.1.17561 (build 77561) $
  *
  *  Implements YWeighScale, the high-level API for WeighScale functions
  *

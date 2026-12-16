@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id:yocto_multicellweighscale.php version 2.1.16635 (build 76635) $
+ *  $Id: yocto_multicellweighscale.php version 2.1.17561 (build 77561) $
  *
  *  Implements YMultiCellWeighScale, the high-level API for MultiCellWeighScale functions
  *

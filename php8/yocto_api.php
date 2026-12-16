@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- * $Id:yocto_api.php version 2.1.16635 (build 76635) $
+ * $Id: yocto_api.php version 2.1.17561 (build 77561) $
  *
  * High-level programming interface, common to all modules
  *
@@ -2123,10 +2123,13 @@ class YAPIContext
             $params = stream_context_get_params($resource);
             $ca = "";
             foreach ($params["options"]["ssl"]["peer_certificate_chain"] as $cert) {
-                openssl_x509_export($cert, $output);
-                $ca .= $output;
+                $details = openssl_x509_parse($cert);
+                if ($details["subject"] == $details["issuer"]){
+                    if (openssl_x509_export($cert, $output)) {
+                        return $output;
+                    }
+                }
             }
-            return $ca;
         }
         return "";
     }
@@ -2286,7 +2289,7 @@ class YAPIContext
      * This delay impacts only the YoctoHubs and VirtualHub
      * which are accessible through the network. By default, this delay is of 20000 milliseconds,
      * but depending on your network you may want to change this delay,
-     * gor example if your network infrastructure is based on a GSM connection.
+     * for example if your network infrastructure is based on a GSM connection.
      *
      * @param int $networkMsTimeout : the network connection delay in milliseconds.
      * @noreturn
@@ -4226,7 +4229,7 @@ class YAPI
      * This delay impacts only the YoctoHubs and VirtualHub
      * which are accessible through the network. By default, this delay is of 20000 milliseconds,
      * but depending on your network you may want to change this delay,
-     * gor example if your network infrastructure is based on a GSM connection.
+     * for example if your network infrastructure is based on a GSM connection.
      *
      * @param int $networkMsTimeout : the network connection delay in milliseconds.
      * @noreturn
@@ -4341,7 +4344,7 @@ class YAPI
      */
     public static function GetAPIVersion(): string
     {
-        return "2.1.16635";
+        return "2.1.17561";
     }
 
     /**

@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- * $Id:yocto_wireless.php version 2.1.16635 (build 76635) $
+ * $Id: yocto_wireless.php version 2.1.17561 (build 77561) $
  *
  * Implements yFindWireless(), the high-level API for Wireless functions
  *
@@ -492,7 +492,27 @@ class YWireless extends YFunction
      */
     public function joinNetwork(string $ssid, string $securityKey): int
     {
-        return $this->set_wlanConfig(sprintf('INFRA:%s\\%s', $ssid, $securityKey));
+        // $klen                   is a int;
+        // $typ                    is a str;
+        // $tmp                    is a str;
+        $klen = strlen($securityKey);
+        if ($klen >= 44 && $klen <=60) {
+            //obfuscated key
+            return $this->set_wlanConfig(sprintf('INFRA:%s\\%s', $ssid, $securityKey));
+        } else {
+            $typ = 'WPA:';
+            if ($klen > 4) {
+                $tmp = substr($securityKey, 0, 4);
+                if ($tmp == 'WPA:') {
+                    $securityKey = substr($securityKey, 4, $klen);
+                }
+                if ($tmp == 'WEP:') {
+                    $securityKey = substr($securityKey, 4, $klen);
+                    $typ = 'WEP:';
+                }
+            }
+            return $this->set_wlanConfig(sprintf('INFRA:%s\\%s%s', $ssid, $typ, $securityKey));
+        }
     }
 
     /**

@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id:yocto_bluetoothlink.php version 2.1.16635 (build 76635) $
+ *  $Id: yocto_bluetoothlink.php version 2.1.17561 (build 77561) $
  *
  *  Implements YBluetoothLink, the high-level API for BluetoothLink functions
  *
