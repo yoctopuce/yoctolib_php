@@ -10,7 +10,8 @@ include('../../php8/yocto_lightsensor.php');
 
 // Use explicit error handling rather than exceptions
 YAPI::DisableExceptions();
-// Setup the API to use the VirtualHub on local machine
+// Access local USB devices through VirtualHub, which must be running on this machine.
+// If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
 if (YAPI::RegisterHub('http://127.0.0.1:4444/', $errmsg) != YAPI::SUCCESS) {
     die("Cannot contact VirtualHub on 127.0.0.1");
 }
@@ -35,17 +36,17 @@ if ($serial != '') {
 $al = YLightSensor::FindLightSensor("$serial.lightSensor1");
 $ir = YLightSensor::FindLightSensor("$serial.lightSensor2");
 
-Print("Module to use: <input name='serial' value='$serial'><br>");
-Print("Proximity:  {$p->get_currentValue()} <br>");
-Print("Ambient:    {$al->get_currentValue()} <br>");
-Print("IR:         {$ir->get_currentValue()} <br>");
+print("Module to use: <input name='serial' value='$serial'><br>");
+print("Proximity:  {$p->get_currentValue()} <br>");
+print("Ambient:    {$al->get_currentValue()} <br>");
+print("IR:         {$ir->get_currentValue()} <br>");
 
 YAPI::FreeAPI();
 
 // trigger auto-refresh after one second
-Print("<script language='javascript1.5' type='text/JavaScript'>\n");
-Print("setTimeout('window.location.reload()',1000);");
-Print("</script>\n");
+print("<script language='javascript1.5' type='text/JavaScript'>\n");
+print("setTimeout('window.location.reload()',1000);");
+print("</script>\n");
 ?>
 </BODY>
 </HTML>

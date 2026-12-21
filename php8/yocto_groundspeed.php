@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_groundspeed.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_groundspeed.php version 2.1.17679 (build 77679) $
  *
  *  Implements YGroundSpeed, the high-level API for GroundSpeed functions
  *

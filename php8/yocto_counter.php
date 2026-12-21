@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_counter.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_counter.php version 2.1.17679 (build 77679) $
  *
  *  Implements YCounter, the high-level API for Counter functions
  *

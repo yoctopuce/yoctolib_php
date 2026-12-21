@@ -36,7 +36,8 @@ if (YAPI::TestHub("callback", 10, $error) == YAPI::SUCCESS) {
     <li>Click on the <em>edit</em> button of "Callback URL" settings.</li>
     <li>Set the <em>type of Callback</em> to <b>Yocto-API Callback</b>.</li>
     <li>Set the <em>callback URL</em> to
-        http://<b><?php print($_SERVER['SERVER_NAME'] . ':' . $_SERVER['SERVER_PORT'] . $_SERVER['SCRIPT_NAME']); ?></b>.
+        http://<b><?php
+            print($_SERVER['SERVER_NAME'] . ':' . $_SERVER['SERVER_PORT'] . $_SERVER['SCRIPT_NAME']); ?></b>.
     </li>
     <li>Click on the <em>test</em> button.</li>
 </ol>

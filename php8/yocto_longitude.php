@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_longitude.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_longitude.php version 2.1.17679 (build 77679) $
  *
  *  Implements YLongitude, the high-level API for Longitude functions
  *

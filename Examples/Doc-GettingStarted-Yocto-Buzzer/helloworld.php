@@ -12,37 +12,38 @@
     // Use explicit error handling rather than exceptions
     YAPI::DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
-    if(YAPI::RegisterHub('http://127.0.0.1:4444/', $errmsg) != YAPI::SUCCESS) {
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
+    if (YAPI::RegisterHub('http://127.0.0.1:4444/', $errmsg) != YAPI::SUCCESS) {
         die("Cannot contact VirtualHub on 127.0.0.1");
     }
 
     @$serial = $_GET['serial'];
-    if($serial != '') {
+    if ($serial != '') {
         // Check if a specified module is available online
         $buz = YBuzzer::FindBuzzer("$serial.buzzer");
-        if(!$buz->isOnline()) {
+        if (!$buz->isOnline()) {
             die("Module not connected (check serial and USB cable)");
         }
     } else {
         // or use any connected module suitable for the demo
         $buz = YBuzzer::FirstBuzzer();
-        if(is_null($buz)) {
+        if (is_null($buz)) {
             die("No module connected (check USB cable)");
         } else {
             $serial = $buz->module()->get_serialnumber();
         }
     }
 
-    Print("Module to use: <input name='serial' value='$serial'><br>");
+    print("Module to use: <input name='serial' value='$serial'><br>");
 
     // Drive the selected module
-    if($buz->isOnline()) {
+    if ($buz->isOnline()) {
         $button1 = YAnButton::FindAnButton($serial . ".anButton1");
         $button2 = YAnButton::FindAnButton($serial . ".anButton2");
         Printf("Button1 is " . (($button1->get_isPressed()) ? "pressed" : "released") . '<br>');
         Printf("Button2 is " . (($button2->get_isPressed()) ? "pressed" : "released") . '<br>');
-        if(isset($_GET['freq'])) {
+        if (isset($_GET['freq'])) {
             $freq = intVal($_GET['freq']);
 
             $led1 = YLed::FindLed($serial . ".led1");

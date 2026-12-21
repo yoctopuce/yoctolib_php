@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_i2cport.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_i2cport.php version 2.1.17679 (build 77679) $
  *
  *  Implements YI2cPort, the high-level API for I2cPort functions
  *

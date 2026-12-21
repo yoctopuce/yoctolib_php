@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_latitude.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_latitude.php version 2.1.17679 (build 77679) $
  *
  *  Implements YLatitude, the high-level API for Latitude functions
  *

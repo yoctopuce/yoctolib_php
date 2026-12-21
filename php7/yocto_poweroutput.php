@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_poweroutput.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_poweroutput.php version 2.1.17679 (build 77679) $
  *
  *  Implements YPowerOutput, the high-level API for PowerOutput functions
  *

@@ -13,24 +13,26 @@
 
     $address = '127.0.0.1';
 
-    // Setup the API to use the VirtualHub on local machine,
-    if(YAPI::RegisterHub($address, $errmsg) != YAPI::SUCCESS) {
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.,
+    if (YAPI::RegisterHub($address, $errmsg) != YAPI::SUCCESS) {
         die("Cannot contact $address");
     }
 
     $serialPort = YSerialPort::FirstSerialPort();
-    if($serialPort == null)
+    if ($serialPort == null) {
         die("No module found on $address (check USB cable)");
+    }
     print('Type line to send<br>');
     print("<input name='tosend'>");
-    if(isset($_GET["tosend"])) {
+    if (isset($_GET["tosend"])) {
         $tosend = $_GET["tosend"];
         $serialPort->writeLine($tosend);
         YAPI::Sleep(500);
         do {
             $line = $serialPort->readLine();
-            if($line != "") {
-               print("Received: " . $line . "<br/>");
+            if ($line != "") {
+                print("Received: " . $line . "<br/>");
             }
         } while ($line != '');
     } else {

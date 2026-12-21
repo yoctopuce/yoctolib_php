@@ -13,7 +13,8 @@ function notefreq($note)
 // Use explicit error handling rather than exceptions
 YAPI::DisableExceptions();
 
-// Setup the API to use the VirtualHub on local machine
+// Access local USB devices through VirtualHub, which must be running on this machine.
+// If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
 if (YAPI::RegisterHub('http://127.0.0.1:4444/', $errmsg) != YAPI_SUCCESS) {
     die("Cannot contact VirtualHub on 127.0.0.1");
 }

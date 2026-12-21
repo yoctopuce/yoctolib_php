@@ -11,8 +11,8 @@
     $module = YModule::FirstModule();
     while (!is_null($module)) {
         printf("%s (%s)<br>\n", $module->get_serialNumber(),
-               $module->get_productName());
-        $module=$module->nextModule();
+            $module->get_productName());
+        $module = $module->nextModule();
     }
     YAPI::FreeAPI();
     ?>

@@ -4,7 +4,8 @@ include('../../php8/yocto_api.php');
 // Use explicit error handling rather than exceptions
 YAPI::DisableExceptions();
 
-// Setup the API to use the VirtualHub on local machine
+// Access local USB devices through VirtualHub, which must be running on this machine.
+// If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
 if (YAPI::RegisterHub('http://127.0.0.1:4444/', $errmsg) != YAPI::SUCCESS) {
     die("Cannot contact VirtualHub on 127.0.0.1");
 }
@@ -15,7 +16,9 @@ function dumpSensor($sensor)
     $progress = 0;
     Printf("Using DataLogger of %s\n", $sensor->get_friendlyName());
     print("loading summary...\n");
-    if (ob_get_level()) ob_flush();
+    if (ob_get_level()) {
+        ob_flush();
+    }
     flush();
     $dataset->loadMore();
     $summary = $dataset->get_summary();
@@ -25,7 +28,9 @@ function dumpSensor($sensor)
         $summary->get_minValue(), $summary->get_averageValue(), $summary->get_maxValue());
 
     while ($progress < 100) {
-        if (ob_get_level()) ob_flush();
+        if (ob_get_level()) {
+            ob_flush();
+        }
         flush();
         $progress = $dataset->loadMore();
     }

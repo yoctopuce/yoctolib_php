@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_motor.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_motor.php version 2.1.17679 (build 77679) $
  *
  *  Implements YMotor, the high-level API for Motor functions
  *

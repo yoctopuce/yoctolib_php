@@ -1,7 +1,7 @@
 <?php
 /*********************************************************************
  *
- *  $Id: yocto_watchdog.php version 2.1.17561 (build 77561) $
+ *  $Id: yocto_watchdog.php version 2.1.17679 (build 77679) $
  *
  *  Implements YWatchdog, the high-level API for Watchdog functions
  *
